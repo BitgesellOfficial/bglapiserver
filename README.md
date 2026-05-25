@@ -22,8 +22,8 @@ You can run BGLAPI as a self-hosted solution, or use a third-party public host.
 ### Requirements
 
 * Python 3.3.3+
-* https://github.com/bitaps-com/pybgl
-* https://github.com/bitaps-com/aiojsonrpc
+* [BitgesellOfficial/pybgl](https://github.com/BitgesellOfficial/pybgl)
+* [bitaps-com/aiojsonrpc](https://github.com/bitaps-com/aiojsonrpc)
 * BGL Core 0.1.2+
 * Docker
 
@@ -33,15 +33,15 @@ chapter will be added soon ...
 
 ### API Modules
 
-* **Transaction** store and provide information about all bitcoin transactions
-* **Merkle proof** store and provide cryptographic proofs of the existence of a transactions in a blocks
-* **Transaction history** store and provide historical transactions data for addresses 
+* **Transaction** store and provide information about all Bitgesell transactions
+* **Merkle proof** store and provide cryptographic proofs of the existence of transactions in blocks
+* **Transaction history** store and provide historical transaction data for addresses
 * **Address state** store and provide state of addresses
 * ~~**Address timeline** store and provide addresses state changes over time by transaction, day and month~~
-* ~~**Blockchain analytica** store and provide blockchain analytic~~
-* **Mempool analytica** store and provide unconfirmed transactions set analytic
-* **Transaction fee analytica** store and provide transactions fee estimation data
-* ~~**Nodes discovery** discover and provide list of available bitcoin nodes~~
+* ~~**Blockchain analytica** store and provide blockchain analytics~~
+* **Mempool analytica** store and provide unconfirmed transaction set analytics
+* **Transaction fee analytica** store and provide transaction fee estimation data
+* ~~**Nodes discovery** discover and provide list of available Bitgesell nodes~~
 * ~~**Market data** fetch and provide markets data~~
 * ~~**Deterministic wallet** store and provide HD wallets state and historical data~~
 * ~~**Payment forwarding** engine for payments forwarding service~~
@@ -49,7 +49,7 @@ chapter will be added soon ...
 
 ### API documentation
 
-Please see full [API documentation](https://github.com/bitaps-com/bglapiserver/tree/master/api)
+Please see full [API documentation](https://github.com/BitgesellOfficial/bglapiserver/tree/master/api)
 
 ### API examples
 
