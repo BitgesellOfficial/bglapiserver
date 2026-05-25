@@ -4,8 +4,8 @@ docker container stop bglapi-engine
 docker container rm bglapi-engine
 docker run --rm \
            --name bglapi-engine \
-           -v $parentdir/config:/config/ \
-           -v $parentdir/data/socket/:/var/run/postgresql/ \
-           -v $parentdir/app/:/app/ \
+           -v "$parentdir/config:/config/" \
+           -v "$parentdir/data/socket/:/var/run/postgresql/" \
+           -v "$parentdir/app/:/app/" \
            --net=host \
            -it bglapi-engine
