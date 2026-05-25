@@ -46,24 +46,24 @@ def setup_routes(app):
 
 
     # Transaction
-        if app["transaction"]:
-            app.router.add_route('GET', '/rest/transaction/{tx_pointer}', get_transaction_by_pointer)
-            app.router.add_route('GET', '/rest/transaction/hash/by/pointer/{tx_blockchain_pointer}',
-                                 get_transaction_hash_by_pointer)
-            app.router.add_route('GET', '/rest/transaction/calculate/merkle_proof/{tx_pointer}',
+    if app["transaction"]:
+        app.router.add_route('GET', '/rest/transaction/{tx_pointer}', get_transaction_by_pointer)
+        app.router.add_route('GET', '/rest/transaction/hash/by/pointer/{tx_blockchain_pointer}',
+                             get_transaction_hash_by_pointer)
+        app.router.add_route('GET', '/rest/transaction/calculate/merkle_proof/{tx_pointer}',
+                             calculate_transaction_merkle_proof)
+        if app["merkle_proof"]:
+            app.router.add_route('GET', '/rest/transaction/merkle_proof/{tx_pointer}', get_transaction_merkle_proof)
+        else:
+            app.router.add_route('GET', '/rest/transaction/merkle_proof/{tx_pointer}',
                                  calculate_transaction_merkle_proof)
-            if app["merkle_proof"]:
-                app.router.add_route('GET', '/rest/transaction/merkle_proof/{tx_pointer}', get_transaction_merkle_proof)
-            else:
-                app.router.add_route('GET', '/rest/transaction/merkle_proof/{tx_pointer}',
-                                     calculate_transaction_merkle_proof)
 
 
     # Transactions
-        if app["transaction"]:
-            app.router.add_route('POST', '/rest/transactions/by/pointer/list', get_transaction_by_pointer_list)
-            app.router.add_route('POST', '/rest/transactions/hash/by/blockchain/pointer/list',
-                                 get_transaction_hash_by_pointers)
+    if app["transaction"]:
+        app.router.add_route('POST', '/rest/transactions/by/pointer/list', get_transaction_by_pointer_list)
+        app.router.add_route('POST', '/rest/transactions/hash/by/blockchain/pointer/list',
+                             get_transaction_hash_by_pointers)
 
 
     # Mempool
