@@ -9,6 +9,28 @@ from utils import PARAMETER_ERROR
 from utils import JSON_DECODE_ERROR
 
 
+def _parse_outpoints_list(data):
+    if not isinstance(data, list):
+        raise APIException(JSON_DECODE_ERROR, "invalid outpoints list")
+    if len(data) > 100:
+        raise APIException(PARAMETER_ERROR, "only 100 outpoints allowed")
+
+    outpoints = []
+    for outpoint in data:
+        try:
+            o, a = outpoint.split(":")
+            tx_id = s2rh(o)
+            if len(tx_id) != 32:
+                raise Exception()
+            index = int(a)
+            if index < 0:
+                raise Exception()
+            outpoints.append((tx_id, index, b"".join((tx_id, int_to_bytes(index)))))
+        except:
+            raise APIException(PARAMETER_ERROR, "invalid outpoint %s" % outpoint)
+    return outpoints
+
+
 async def get_outpoints_info(request):
     log = request.app["log"]
     log.info("POST %s" % str(request.rel_url))
@@ -22,29 +44,9 @@ async def get_outpoints_info(request):
         try:
             await request.post()
             data = await request.json()
-            outpoints = []
-            if len(data) > 100:
-                raise APIException(PARAMETER_ERROR, "only 100 outpoints allowed")
-            """
-            connector_utxo
-            connector_unconfirmed_utxo
-            connector_unconfirmed_stxo
-            
-            """
-            for outpoint in data:
-                try:
-                    o, a = outpoint.split(":")
-                    tx_id = s2rh(o)
-                    if len(tx_id) != 32:
-                        raise Exception()
-                    outpoints.append((tx_id, int(a),
-                                      b"".join((tx_id, int_to_bytes(int(a))))))
-                except:
-                    raise APIException(PARAMETER_ERROR, "invalid outpoint %s" % outpoint)
-
-
         except:
             raise APIException(JSON_DECODE_ERROR, "invalid outpoints list")
+        outpoints = _parse_outpoints_list(data)
 
         response = await outpoints_info(outpoints, request.app)
 
