@@ -161,7 +161,10 @@ class App:
                 proxy = aiosocks.Socks5Addr('127.0.0.1', 9050)
             else:
                 proxy = None
-            conn = BitcoinProtocol(address, port, self.network, self.testnet, self.block_interval, self.log, proxy = proxy)
+            conn = Bitcoin(address, port, self.network, self.db_pool, self.log,
+                           testnet=self.testnet,
+                           block_interval=self.block_interval,
+                           proxy=proxy)
             try:
                 await asyncio.wait_for(conn.handshake, timeout=10)
             except:
@@ -298,5 +301,4 @@ if __name__ == '__main__':
     if pending:
         loop.run_until_complete(asyncio.wait(pending))
     loop.close()
-
 
