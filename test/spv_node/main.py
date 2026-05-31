@@ -468,7 +468,7 @@ class App:
                         "ip": config["NODE"]["host"],
                         "user_agent": config["NODE"]["user_agent"],
                         }
-        self.testnet = True if config["NODE"]["testnet"] != "1" else False
+        self.testnet = config_flag_enabled(config["NODE"]["testnet"])
         self.block_interval = float(config["NODE"]["block_interval"])
         self.seed_domain = config["NODE"]["seed_dns"].split(",")
         self.dsn = config['POSTGRESQL']['dsn']
@@ -615,6 +615,5 @@ if __name__ == '__main__':
     if pending:
         loop.run_until_complete(asyncio.wait(pending))
     loop.close()
-
 
 

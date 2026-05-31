@@ -2,6 +2,10 @@ import ipaddress
 import base64
 
 
+def config_flag_enabled(value):
+    return str(value).strip() == "1"
+
+
 
 def ip_address_to_bytes(a):
     if a[-6:] == '.onion':
@@ -32,4 +36,3 @@ def network_type(address):
         return "IPv6"
     except:
         return "IPv4"
-
