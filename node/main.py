@@ -167,8 +167,8 @@ class App:
                            proxy=proxy)
             try:
                 await asyncio.wait_for(conn.handshake, timeout=10)
-            except:
-                pass
+            except Exception as err:
+                self.log.debug("Handshake failed for %s:%s: %s" % (address, port, type(err).__name__))
             if conn.handshake.result() == True:
                 try:
                     await asyncio.wait_for(conn.addresses_received, timeout=10)
@@ -301,4 +301,3 @@ if __name__ == '__main__':
     if pending:
         loop.run_until_complete(asyncio.wait(pending))
     loop.close()
-
