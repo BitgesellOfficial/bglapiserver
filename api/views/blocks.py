@@ -24,8 +24,11 @@ async def get_last_n_blocks(request):
                 "message": "internal server error",
                 "details": ""}
     try:
-        n = request.match_info['n']
-        n = int(n)
+        try:
+            n = int(request.match_info['n'])
+            assert n > 0
+        except:
+            raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
         if n > 2016:
             n = 2016
         response = await last_n_blocks(n, request.app)
@@ -123,8 +126,11 @@ async def get_data_last_n_blocks(request):
                 "message": "internal server error",
                 "details": ""}
     try:
-        n = request.match_info['n']
-        n = int(n)
+        try:
+            n = int(request.match_info['n'])
+            assert n > 0
+        except:
+            raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
         if n > 2016:
             n = 2016
         response = await data_last_n_blocks(n, request.app)
