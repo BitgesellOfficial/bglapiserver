@@ -33,19 +33,19 @@ chapter will be added soon ...
 
 ### API Modules
 
-* **Transaction** store and provide information about all Bitgesell transactions
-* **Merkle proof** store and provide cryptographic proofs of the existence of transactions in blocks
-* **Transaction history** store and provide historical transaction data for addresses
-* **Address state** store and provide state of addresses
-* ~~**Address timeline** store and provide addresses state changes over time by transaction, day and month~~
-* ~~**Blockchain analytica** store and provide blockchain analytics~~
-* **Mempool analytica** store and provide unconfirmed transaction set analytics
-* **Transaction fee analytica** store and provide transaction fee estimation data
-* ~~**Nodes discovery** discover and provide list of available Bitgesell nodes~~
-* ~~**Market data** fetch and provide markets data~~
-* ~~**Deterministic wallet** store and provide HD wallets state and historical data~~
-* ~~**Payment forwarding** engine for payments forwarding service~~
-* ~~**Hot wallet** engine for wallet service~~
+* **Transaction** stores and provides information about all Bitgesell transactions
+* **Merkle proof** stores and provides cryptographic proofs of transaction inclusion in blocks
+* **Transaction history** stores and provides historical transaction data for addresses
+* **Address state** stores and provides the current state of addresses
+* ~~**Address timeline** stores and provides address state changes over time by transaction, day, and month~~
+* ~~**Blockchain analytics** stores and provides blockchain analytics~~
+* **Mempool analytics** stores and provides unconfirmed transaction set analytics
+* **Transaction fee analytics** stores and provides transaction fee estimation data
+* ~~**Nodes discovery** discovers and provides a list of available Bitgesell nodes~~
+* ~~**Market data** fetches and provides market data~~
+* ~~**Deterministic wallet** stores and provides HD wallet state and historical data~~
+* ~~**Payment forwarding** provides a payment forwarding service engine~~
+* ~~**Hot wallet** provides a wallet service engine~~
 
 ### API documentation
 
