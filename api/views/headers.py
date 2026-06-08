@@ -39,7 +39,7 @@ async def get_block_headers(request):
             count = 2000
         try:
             count = int(count)
-            if count < 1 and count > 2000:
+            if count < 1 or count > 2000:
                 count = 2000
         except:
             raise APIException(PARAMETER_ERROR, "invalid count parameter")

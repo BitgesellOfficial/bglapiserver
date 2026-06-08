@@ -107,6 +107,14 @@ def test_get_block_headers(conf):
     assert r.status_code == 200
     d = r.json()["data"]
     assert len(d) == 2
+    r = requests.get(conf["base_url"] + "/rest/block/headers/10/0")
+    assert r.status_code == 200
+    d = r.json()["data"]
+    assert len(d) == 2000
+    r = requests.get(conf["base_url"] + "/rest/block/headers/10/5000")
+    assert r.status_code == 200
+    d = r.json()["data"]
+    assert len(d) == 2000
     r = requests.get(conf["base_url"] + "/rest/block/headers/10000000")
     assert r.status_code == 404
     r = requests.get(conf["base_url"] + "/rest/block/0")
