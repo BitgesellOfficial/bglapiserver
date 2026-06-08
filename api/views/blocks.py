@@ -15,6 +15,16 @@ from utils import PARAMETER_ERROR
 from utils import DECODE_ERROR
 
 
+def _parse_positive_block_count(raw_count):
+    try:
+        count = int(raw_count)
+    except (TypeError, ValueError):
+        raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
+    if count <= 0:
+        raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
+    return count
+
+
 async def get_last_n_blocks(request):
     log = request.app["log"]
     log.info("GET %s" % str(request.rel_url))
@@ -24,11 +34,7 @@ async def get_last_n_blocks(request):
                 "message": "internal server error",
                 "details": ""}
     try:
-        try:
-            n = int(request.match_info['n'])
-            assert n > 0
-        except:
-            raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
+        n = _parse_positive_block_count(request.match_info['n'])
         if n > 2016:
             n = 2016
         response = await last_n_blocks(n, request.app)
@@ -126,11 +132,7 @@ async def get_data_last_n_blocks(request):
                 "message": "internal server error",
                 "details": ""}
     try:
-        try:
-            n = int(request.match_info['n'])
-            assert n > 0
-        except:
-            raise APIException(PARAMETER_ERROR, "blocks count should be numeric and positive")
+        n = _parse_positive_block_count(request.match_info['n'])
         if n > 2016:
             n = 2016
         response = await data_last_n_blocks(n, request.app)
