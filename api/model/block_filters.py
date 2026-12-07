@@ -21,11 +21,10 @@ async def block_filters_headers(filter_type, start_height, stop_hash, log, app):
         stmt = await conn.prepare("SELECT height "
                                   "FROM blocks  WHERE hash = $1 LIMIT 1;")
         stop_height = await stmt.fetchval(stop_hash)
-        if stop_height - start_height > 1999:
-            raise APIException(PARAMETER_ERROR, "only <=2000 headers per request", status=400)
-
         if stop_height is None:
             raise APIException(NOT_FOUND, "stop hash block not found", status=404)
+        if stop_height - start_height > 1999:
+            raise APIException(PARAMETER_ERROR, "only <=2000 headers per request", status=400)
 
         rows = await conn.fetch("SELECT type, hash, height "
                                 "FROM block_filter  WHERE height >= $1 and height <= $2 "
@@ -72,17 +71,18 @@ async def block_filters_batch_headers(filter_type, start_height, stop_hash, log,
         stmt = await conn.prepare("SELECT height "
                                   "FROM blocks  WHERE hash = $1 LIMIT 1;")
         stop_height = await stmt.fetchval(stop_hash)
+        if stop_height is None:
+            raise APIException(NOT_FOUND, "stop hash block not found", status=404)
         l = (start_height // 1000)
         if start_height % 1000 > 0:
             l += 1
         l = l * 1000
-        b = [l * 1000]
-        while l < stop_height:
-            l += 1000
+        # l is a block height, already rounded to the next 1,000 boundary.
+        # Do not query a boundary past the requested stop block.
+        b = []
+        while l <= stop_height:
             b.append(l)
-
-        if stop_height is None:
-            raise APIException(NOT_FOUND, "stop hash block not found", status=404)
+            l += 1000
 
         rows = await conn.fetch("SELECT type, hash, height "
                                 "FROM block_filter  WHERE height = ANY($1) "
@@ -129,11 +129,10 @@ async def block_filters(filter_type, start_height, stop_hash, log, app):
         stmt = await conn.prepare("SELECT height "
                                   "FROM blocks  WHERE hash = $1 LIMIT 1;")
         stop_height = await stmt.fetchval(stop_hash)
-        if stop_height - start_height > 999:
-            raise APIException(PARAMETER_ERROR, "only <=1000 filters per request", status=400)
-
         if stop_height is None:
             raise APIException(NOT_FOUND, "stop hash block not found", status=404)
+        if stop_height - start_height > 999:
+            raise APIException(PARAMETER_ERROR, "only <=1000 filters per request", status=400)
 
         rows = await conn.fetch("SELECT type, filter, height "
                                 "FROM block_filter  WHERE height >= $1 and height <= $2 "
